@@ -52,7 +52,7 @@ Java_com_krik_app_MainActivity_nativeGenerate(JNIEnv *env, jobject, jstring jpro
     }
     if (n <= 0) return env->NewStringUTF("Не удалось обработать запрос.");
     tokens.resize(n);
-    llama_memory_clear(llama_get_memory(g_ctx), true);
+    llama_kv_cache_clear(g_ctx);
     llama_batch batch = llama_batch_get_one(tokens.data(), (int)tokens.size());
     if (llama_decode(g_ctx, batch) != 0) return env->NewStringUTF("Ошибка обработки контекста.");
     llama_sampler *sampler = llama_sampler_chain_init(llama_sampler_chain_default_params());
